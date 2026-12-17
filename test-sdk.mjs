@@ -1,0 +1,10 @@
+import { bscTestnet } from "@zama-fhe/sdk/chains";
+console.log("chain", bscTestnet.id, bscTestnet.name ?? "");
+console.log("relayerUrl", bscTestnet.relayerUrl);
+console.log("network", bscTestnet.network);
+console.log("keys", Object.keys(bscTestnet).join(","));
+const rpc = async (method, params=[]) => (await (await fetch(bscTestnet.network,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})})).json()).result;
+console.log("block", parseInt(await rpc("eth_blockNumber"),16));
+console.log("registry", bscTestnet.registryAddress);
+console.log("registry code bytes", (await rpc("eth_getCode",[bscTestnet.registryAddress,"latest"])).length/2-1);
+console.log("acl code bytes", (await rpc("eth_getCode",[bscTestnet.aclContractAddress,"latest"])).length/2-1);
