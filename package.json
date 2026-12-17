@@ -1,0 +1,5 @@
+{
+"name":"sealedtreasury","version":"1.0.0","type":"module",
+"description":"SealedTreasury - community treasury with sealed amounts (Zama FHE, BSC testnet)",
+"scripts":{"start":"node app/server.mjs","test":"node test-app.mjs"},
+"dependencies":{"@zama-fhe/sdk":"latest"}}
